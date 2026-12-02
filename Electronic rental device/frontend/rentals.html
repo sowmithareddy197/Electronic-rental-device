@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rentals - DeviceRent</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        nav {
+            background: #1d3557;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        h2 {
+            color: #1d3557;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input,
+        select {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input {
+            min-width: 180px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .create-btn {
+            background: #1d3557;
+            color: white;
+        }
+
+        .create-btn:hover {
+            background: #16304d;
+        }
+
+        .return-btn {
+            background: #e67e22;
+            color: white;
+        }
+
+        .return-btn:hover {
+            background: #cf6d17;
+        }
+
+        .returned-text {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #ddd;
+            padding: 13px;
+            text-align: left;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        tr:hover {
+            background: #eef3f8;
+        }
+
+        .status-active {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .status-returned {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            input,
+            select,
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav>
+
+        <div class="logo">
+            DeviceRent
+        </div>
+
+        <div>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/products">
+                Products
+            </a>
+
+            <a href="/users">
+                Users
+            </a>
+
+            <a href="/sellers">
+                Sellers
+            </a>
+
+            <a href="/rentals">
+                Rentals
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="container">
+
+        <h1>📦 Rentals</h1>
+
+
+        <!-- =========================
+             CREATE RENTAL
+        ========================== -->
+
+        <div class="form-box">
+
+            <h2>Create Rental</h2>
+
+            <div class="form-row">
+
+                <input
+                    type="number"
+                    id="user_id"
+                    placeholder="User ID"
+                >
+
+                <input
+                    type="number"
+                    id="product_id"
+                    placeholder="Product ID"
+                >
+
+                <input
+                    type="date"
+                    id="rental_date"
+                >
+
+                <select id="rental_status">
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Returned">
+                        Returned
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="rental_amount"
+                    placeholder="Rental Amount"
+                >
+
+                <button
+                    class="create-btn"
+                    onclick="createRental()"
+                >
+                    Create Rental
+                </button>
+
+            </div>
+
+            <div id="message"></div>
+
+        </div>
+
+
+        <!-- =========================
+             RENTAL LIST
+        ========================== -->
+
+        <h2>Rental List</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr id="tableHeader"></tr>
+
+                </thead>
+
+                <tbody id="tableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // =====================================
+        // LOAD RENTALS
+        // =====================================
+
+        async function loadRentals() {
+
+            try {
+
+                const response =
+                    await fetch("/api/rentals");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to fetch rentals"
+                    );
+
+                }
+
+
+                const rentals =
+                    await response.json();
+
+
+                const header =
+                    document.getElementById(
+                        "tableHeader"
+                    );
+
+
+                const body =
+                    document.getElementById(
+                        "tableBody"
+                    );
+
+
+                header.innerHTML = "";
+                body.innerHTML = "";
+
+
+                // =====================================
+                // NO RENTALS
+                // =====================================
+
+                if (rentals.length === 0) {
+
+                    body.innerHTML = `
+                        <tr>
+                            <td
+                                colspan="10"
+                                class="empty-message"
+                            >
+                                No rentals found
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+
+                // =====================================
+                // TABLE HEADERS
+                // =====================================
+
+                Object.keys(rentals[0])
+                    .forEach(key => {
+
+                        const th =
+                            document.createElement(
+                                "th"
+                            );
+
+                        th.innerText = key;
+
+                        header.appendChild(th);
+
+                    });
+
+
+                // Action column
+
+                const actionHeader =
+                    document.createElement("th");
+
+                actionHeader.innerText =
+                    "Action";
+
+                header.appendChild(actionHeader);
+
+
+                // =====================================
+                // TABLE ROWS
+                // =====================================
+
+                rentals.forEach(rental => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    Object.keys(rentals[0])
+                        .forEach(key => {
+
+                            const td =
+                                document.createElement(
+                                    "td"
+                                );
+
+
+                            td.innerText =
+                                rental[key] ?? "";
+
+
+                            // Status styling
+
+                            if (
+                                key === "rental_status"
+                            ) {
+
+                                if (
+                                    rental[key] ===
+                                    "Returned"
+                                ) {
+
+                                    td.className =
+                                        "status-returned";
+
+                                }
+
+                                else {
+
+                                    td.className =
+                                        "status-active";
+
+                                }
+
+                            }
+
+
+                            row.appendChild(td);
+
+                        });
+
+
+                    // =====================================
+                    // ACTION BUTTON
+                    // =====================================
+
+                    const actionCell =
+                        document.createElement("td");
+
+
+                    /*
+                        IMPORTANT:
+
+                        Active  -> Return button
+                        Rented  -> Return button
+                        Returned -> Already Returned
+                    */
+
+
+                    if (
+                        rental.rental_status ===
+                        "Active" ||
+
+                        rental.rental_status ===
+                        "Rented"
+                    ) {
+
+                        const button =
+                            document.createElement(
+                                "button"
+                            );
+
+
+                        button.innerText =
+                            "Return";
+
+
+                        button.className =
+                            "return-btn";
+
+
+                        button.onclick =
+                            function () {
+
+                                returnRental(
+                                    rental.rental_id
+                                );
+
+                            };
+
+
+                        actionCell.appendChild(
+                            button
+                        );
+
+                    }
+
+                    else {
+
+                        actionCell.innerText =
+                            "Already Returned";
+
+                        actionCell.className =
+                            "returned-text";
+
+                    }
+
+
+                    row.appendChild(
+                        actionCell
+                    );
+
+
+                    body.appendChild(
+                        row
+                    );
+
+                });
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "tableBody"
+                ).innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="10"
+                            class="empty-message"
+                        >
+                            Unable to load rentals
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // CREATE RENTAL
+        // =====================================
+
+        async function createRental() {
+
+            const userId =
+                document.getElementById(
+                    "user_id"
+                ).value;
+
+
+            const productId =
+                document.getElementById(
+                    "product_id"
+                ).value;
+
+
+            const rentalDate =
+                document.getElementById(
+                    "rental_date"
+                ).value;
+
+
+            const rentalStatus =
+                document.getElementById(
+                    "rental_status"
+                ).value;
+
+
+            const rentalAmount =
+                document.getElementById(
+                    "rental_amount"
+                ).value;
+
+
+            // Basic validation
+
+            if (
+                !userId ||
+                !productId ||
+                !rentalDate ||
+                !rentalAmount
+            ) {
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    "Please fill all fields.";
+
+                return;
+
+            }
+
+
+            const data = {
+
+                user_id:
+                    Number(userId),
+
+                product_id:
+                    Number(productId),
+
+                rental_date:
+                    rentalDate,
+
+                rental_status:
+                    rentalStatus,
+
+                rental_amount:
+                    Number(rentalAmount)
+
+            };
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/rentals",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(data)
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    document.getElementById(
+                        "message"
+                    ).innerText =
+                        result.detail ||
+                        "Unable to create rental";
+
+                    return;
+
+                }
+
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    result.message ||
+                    "Rental created successfully";
+
+
+                // Clear fields
+
+                document.getElementById(
+                    "user_id"
+                ).value = "";
+
+                document.getElementById(
+                    "product_id"
+                ).value = "";
+
+                document.getElementById(
+                    "rental_date"
+                ).value = "";
+
+                document.getElementById(
+                    "rental_amount"
+                ).value = "";
+
+
+                // Reload rental list
+
+                loadRentals();
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    "Unable to create rental";
+
+            }
+
+        }
+
+
+        // =====================================
+        // RETURN RENTAL
+        // =====================================
+
+        async function returnRental(
+            rentalId
+        ) {
+
+            const confirmReturn =
+                confirm(
+                    "Are you sure you want to return this rental?"
+                );
+
+
+            if (!confirmReturn) {
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+
+                        `/rentals/${rentalId}/return`,
+
+                        {
+                            method: "PUT"
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    alert(
+                        result.detail ||
+                        "Unable to return rental"
+                    );
+
+                    return;
+
+                }
+
+
+                alert(
+                    result.message ||
+                    "Rental returned successfully"
+                );
+
+
+                // Reload table
+
+                loadRentals();
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                alert(
+                    "Unable to return rental"
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // LOAD PAGE
+        // =====================================
+
+        loadRentals();
+
+    </script>
+
+</body>
+
+</html>

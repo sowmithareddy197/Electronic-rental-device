@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeviceRent - Electronic Device Rental</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #1d3557;
+        }
+
+        .cart {
+            font-weight: bold;
+        }
+
+        /* LOGIN BUTTONS */
+
+        .login-link {
+            padding: 9px 14px;
+            border-radius: 6px;
+            background: #1d3557;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .login-link:hover {
+            background: #14253d;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 430px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #eaf2ff, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin: 0 0 20px;
+            color: #1d3557;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #1d3557;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background: #14253d;
+        }
+
+        .hero-icon {
+            font-size: 150px;
+            padding-right: 8%;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-section {
+            background: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .search-section h2 {
+            margin-bottom: 20px;
+            color: #1d3557;
+        }
+
+        .search-box {
+            width: 650px;
+            max-width: 90%;
+            margin: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #1d3557;
+        }
+
+        .search-box button {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #1d3557;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #14253d;
+        }
+
+        /* ================= COMMON SECTION ================= */
+
+        .section {
+            padding: 50px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+            color: #1d3557;
+        }
+
+        /* ================= CATEGORIES ================= */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .category h3 {
+            margin: 10px 0;
+        }
+
+        .category p {
+            color: #666;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #ddd;
+            padding-bottom: 20px;
+        }
+
+        .product-image {
+            height: 180px;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin: 0 0 8px;
+            min-height: 44px;
+        }
+
+        .brand {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            color: #1d3557;
+            margin: 12px 0;
+        }
+
+        .product-button {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            background: #1d3557;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .product-button:hover {
+            background: #14253d;
+        }
+
+        /* ================= LOADING / ERROR ================= */
+
+        .loading {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #b00020;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #1d3557;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .categories,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-icon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 90%;
+            }
+
+            .search-box button {
+                padding: 12px 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            DeviceRent
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/products.html">
+                Products
+            </a>
+
+            <a href="/products.html">
+                Categories
+            </a>
+
+            <a href="/my-orders.html">
+                📋 My Orders
+            </a>
+
+            <!-- CUSTOMER LOGIN -->
+
+            <a href="/customer-login.html" class="login-link">
+                👤 Customer Login
+            </a>
+
+            <!-- SELLER LOGIN -->
+
+            <a href="/seller-login.html" class="login-link">
+                👨‍💼 Seller Login
+            </a>
+
+            <a href="/cart.html" class="cart">
+                🛒 Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Rent the Latest Electronic Devices
+            </h1>
+
+            <p>
+                Get the electronics you need without buying them.
+                Browse our collection of phones, laptops, cameras
+                and projectors and rent them easily.
+            </p>
+
+            <a href="/products.html" class="hero-button">
+                Browse Products
+            </a>
+
+        </div>
+
+        <div class="hero-icon">
+            💻
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <h2>
+            What are you looking for?
+        </h2>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="homeSearch"
+                placeholder="Search phones, laptops, cameras..."
+                onkeydown="handleHomeSearch(event)"
+            >
+
+            <button
+                type="button"
+                onclick="searchFromHome()"
+            >
+                🔍 Search
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Browse Categories
+        </h2>
+
+        <div class="categories">
+
+            <div
+                class="category"
+                onclick="openCategory('Phones')"
+            >
+
+                <div class="category-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Phones
+                </h3>
+
+                <p>
+                    Latest smartphones for rent
+                </p>
+
+            </div>
+
+
+            <div
+                class="category"
+                onclick="openCategory('Laptops')"
+            >
+
+                <div class="category-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Laptops
+                </h3>
+
+                <p>
+                    Powerful laptops for your needs
+                </p>
+
+            </div>
+
+
+            <div
+                class="category"
+                onclick="openCategory('Cameras')"
+            >
+
+                <div class="category-icon">
+                    📷
+                </div>
+
+                <h3>
+                    Cameras
+                </h3>
+
+                <p>
+                    Capture your special moments
+                </p>
+
+            </div>
+
+
+            <div
+                class="category"
+                onclick="openCategory('Projectors')"
+            >
+
+                <div class="category-icon">
+                    📽️
+                </div>
+
+                <h3>
+                    Projectors
+                </h3>
+
+                <p>
+                    Projectors for events and presentations
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>
+            DeviceRent
+        </h3>
+
+        <p>
+            Your simple electronic device rental platform.
+        </p>
+
+        <p>
+            © 2026 DeviceRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* -----------------------------------------
+           HOME SEARCH
+        ----------------------------------------- */
+
+        function searchFromHome() {
+
+            const searchText =
+                document
+                    .getElementById("homeSearch")
+                    .value
+                    .trim();
+
+            if (searchText === "") {
+
+                window.location.href =
+                    "/products.html";
+
+                return;
+            }
+
+            window.location.href =
+                "/products.html?search=" +
+                encodeURIComponent(searchText);
+
+        }
+
+
+        function handleHomeSearch(event) {
+
+            if (event.key === "Enter") {
+
+                searchFromHome();
+
+            }
+
+        }
+
+
+        /* -----------------------------------------
+           CATEGORY SEARCH
+        ----------------------------------------- */
+
+        function openCategory(category) {
+
+            window.location.href =
+                "/products.html?search=" +
+                encodeURIComponent(category);
+
+        }
+
+
+        /* -----------------------------------------
+           PRODUCT ICON
+        ----------------------------------------- */
+
+        function getProductIcon(category) {
+
+            const name =
+                (category || "").toLowerCase();
+
+            if (name.includes("phone")) {
+                return "📱";
+            }
+
+            if (name.includes("laptop")) {
+                return "💻";
+            }
+
+            if (name.includes("camera")) {
+                return "📷";
+            }
+
+            if (name.includes("projector")) {
+                return "📽️";
+            }
+
+            return "💻";
+
+        }
+
+
+        /* -----------------------------------------
+           LOAD FEATURED PRODUCTS
+        ----------------------------------------- */
+
+        async function loadFeaturedProducts() {
+
+            const container =
+                document.getElementById(
+                    "featuredProducts"
+                );
+
+            /*
+             * featuredProducts section is not present
+             * in this version of the home page.
+             * So no API loading is required here.
+             */
+
+        }
+
+    </script>
+
+</body>
+
+</html>
