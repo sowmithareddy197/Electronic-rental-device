@@ -36,7 +36,7 @@ engine = create_engine(
 # FRONTEND
 # ============================================================
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 
 app.mount(
     "/static",
