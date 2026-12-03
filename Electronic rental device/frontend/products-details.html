@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details - DeviceRent</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #1d3557;
+        }
+
+        /* PRODUCT DETAILS */
+
+        .details-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .product-details {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 3px 15px #ddd;
+
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: 40px;
+        }
+
+        .product-image {
+            background: #eef2f7;
+            min-height: 350px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 120px;
+            border-radius: 10px;
+        }
+
+        .product-info h1 {
+            margin-top: 0;
+            color: #1d3557;
+        }
+
+        .brand {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* KEY FEATURES */
+
+        .features h2 {
+            color: #1d3557;
+            margin-bottom: 12px;
+        }
+
+        .features ul {
+            padding-left: 20px;
+            line-height: 1.9;
+        }
+
+        /* RENTAL PRICING */
+
+        .pricing {
+            margin-top: 25px;
+        }
+
+        .pricing h2 {
+            color: #1d3557;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .price-table th,
+        .price-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .price-table th {
+            background: #1d3557;
+            color: white;
+        }
+
+        .price-table td:last-child {
+            font-weight: bold;
+        }
+
+        /* BUTTON */
+
+        .rent-button {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+
+            background: #1d3557;
+            color: white;
+
+            text-align: center;
+            text-decoration: none;
+
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .rent-button:hover {
+            background: #16304f;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1d3557;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .product-details {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            DeviceRent
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/products.html">
+                Products
+            </a>
+
+            <a href="/my-orders.html">
+                📋 My Orders
+            </a>
+
+            <a href="/cart.html">
+                🛒 Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PRODUCT DETAILS -->
+
+    <div class="details-container">
+
+        <a href="/products.html" class="back-button">
+            ← Back to Products
+        </a>
+
+
+        <div class="product-details">
+
+            <!-- IMAGE -->
+
+            <div class="product-image">
+                📱
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="product-info">
+
+                <h1>
+                    Samsung Galaxy S25 Ultra
+                </h1>
+
+                <p class="brand">
+                    Brand: Samsung
+                </p>
+
+                <p class="category">
+                    Category: Phones
+                </p>
+
+
+                <!-- KEY FEATURES -->
+
+                <div class="features">
+
+                    <h2>
+                        Key Features
+                    </h2>
+
+                    <ul>
+
+                        <li>12 GB RAM</li>
+
+                        <li>256 GB Storage</li>
+
+                        <li>6.9-inch Display</li>
+
+                        <li>200 MP Camera</li>
+
+                        <li>5G Support</li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- RENTAL PRICING -->
+
+                <div class="pricing">
+
+                    <h2>
+                        Rental Pricing
+                    </h2>
+
+                    <table class="price-table">
+
+                        <tr>
+                            <th>Rental Duration</th>
+                            <th>Rental Cost</th>
+                        </tr>
+
+                        <tr>
+                            <td>1 Week</td>
+                            <td>₹500</td>
+                        </tr>
+
+                        <tr>
+                            <td>1 Month</td>
+                            <td>₹900</td>
+                        </tr>
+
+                        <tr>
+                            <td>3 Months</td>
+                            <td>₹2,500</td>
+                        </tr>
+
+                        <tr>
+                            <td>6 Months</td>
+                            <td>₹4,800</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <a href="/cart.html" class="rent-button">
+                    Rent Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Seller Dashboard - DeviceRent</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        nav {
+            background: white;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #1d3557;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================== */
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            color: #1d3557;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           SELLER SELECT
+        ========================== */
+
+        .seller-select-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .seller-select-box label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1d3557;
+        }
+
+        #sellerSelect {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        /* =========================
+           SELLER INFO
+        ========================== */
+
+        .seller-info {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .seller-info h2 {
+            color: #1d3557;
+            margin-bottom: 15px;
+        }
+
+        .seller-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* =========================
+           STATS
+        ========================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .stat-title {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #1d3557;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           PRODUCTS
+        ========================== */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            background: #fff;
+        }
+
+        .product-card h3 {
+            color: #1d3557;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            margin: 7px 0;
+            color: #555;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        /* =========================
+           RETURN REQUESTS
+        ========================== */
+
+        .return-card {
+            border: 1px solid #f0d98c;
+            background: #fffaf0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .return-card h3 {
+            color: #1d3557;
+            margin-bottom: 12px;
+        }
+
+        .return-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .return-detail {
+            padding: 8px;
+        }
+
+        .return-label {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .return-value {
+            font-weight: bold;
+        }
+
+        .confirm-btn {
+            background: #1d3557;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .confirm-btn:hover {
+            background: #14263d;
+        }
+
+        /* =========================
+           ALL RENTALS
+        ========================== */
+
+        .rental-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .rental-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .rental-product {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-requested {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-returned {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .rental-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* =========================
+           MESSAGE
+        ========================== */
+
+        .message {
+            padding: 20px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            color: #666;
+            text-align: center;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .seller-details {
+                grid-template-columns: 1fr;
+            }
+
+            .return-details {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .rental-details {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .return-details {
+                grid-template-columns: 1fr;
+            }
+
+            .rental-details {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav>
+
+    <div class="logo">
+        DeviceRent - Seller
+    </div>
+
+    <div>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/products">
+            Products
+        </a>
+
+        <a href="/users">
+            Users
+        </a>
+
+        <a href="/sellers">
+            Sellers
+        </a>
+
+        <a href="/rentals">
+            Rentals
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<div class="container">
+
+
+    <h1>
+        👨‍💼 Seller Dashboard
+    </h1>
+
+    <p class="subtitle">
+        Manage your products and rental returns
+    </p>
+
+
+    <!-- =================================================
+         SELLER SELECT
+    ================================================== -->
+
+    <div class="seller-select-box">
+
+        <label for="sellerSelect">
+            Select Seller
+        </label>
+
+        <select
+            id="sellerSelect"
+            onchange="loadDashboard()"
+        >
+
+            <option value="">
+                Loading sellers...
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- =================================================
+         SELLER INFO
+    ================================================== -->
+
+    <div
+        id="sellerInfo"
+        class="seller-info"
+        style="display:none;"
+    >
+
+        <h2>
+            Seller Information
+        </h2>
+
+        <div class="seller-details">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Seller Name
+                </div>
+
+                <div
+                    id="sellerName"
+                    class="info-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Email
+                </div>
+
+                <div
+                    id="sellerEmail"
+                    class="info-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Phone
+                </div>
+
+                <div
+                    id="sellerPhone"
+                    class="info-value"
+                >
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STATS
+    ================================================== -->
+
+    <div
+        id="stats"
+        class="stats"
+        style="display:none;"
+    >
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                My Products
+            </div>
+
+            <div
+                id="productCount"
+                class="stat-number"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Rentals
+            </div>
+
+            <div
+                id="rentalCount"
+                class="stat-number"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Return Requests
+            </div>
+
+            <div
+                id="returnCount"
+                class="stat-number"
+            >
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         RETURN REQUESTS
+    ================================================== -->
+
+    <div class="section">
+
+        <h2>
+            🔄 Return Requests
+        </h2>
+
+        <div id="returnRequests">
+
+            <div class="message">
+                Select a seller to view return requests.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PRODUCTS
+    ================================================== -->
+
+    <div class="section">
+
+        <h2>
+            📦 My Products
+        </h2>
+
+        <div
+            id="productsContainer"
+            class="products-grid"
+        >
+
+            <div class="message">
+                Select a seller to view products.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         ALL RENTALS
+    ================================================== -->
+
+    <div class="section">
+
+        <h2>
+            📋 All Rentals
+        </h2>
+
+        <div id="rentalsContainer">
+
+            <div class="message">
+                Select a seller to view rentals.
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// =========================================================
+// LOAD SELLERS
+// =========================================================
+
+async function loadSellers() {
+
+    const select =
+        document.getElementById("sellerSelect");
+
+
+    try {
+
+        const response =
+            await fetch("/api/sellers");
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to load sellers"
+            );
+
+        }
+
+
+        const sellers =
+            await response.json();
+
+
+        select.innerHTML = `
+
+            <option value="">
+                -- Select Seller --
+            </option>
+
+        `;
+
+
+        sellers.forEach(seller => {
+
+            const option =
+                document.createElement("option");
+
+
+            /*
+                API normally returns seller_id.
+                We use that exact seller_id.
+            */
+
+            option.value =
+                seller.seller_id;
+
+
+            option.textContent =
+                seller.name ||
+                seller.seller_name ||
+                `Seller ${seller.seller_id}`;
+
+
+            select.appendChild(option);
+
+        });
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Seller loading error:",
+            error
+        );
+
+
+        select.innerHTML = `
+
+            <option value="">
+                Unable to load sellers
+            </option>
+
+        `;
+
+    }
+
+}
+
+
+// =========================================================
+// LOAD SELLER DASHBOARD
+// =========================================================
+
+async function loadDashboard() {
+
+
+    const sellerId =
+        document.getElementById("sellerSelect").value;
+
+
+    if (!sellerId) {
+
+        document.getElementById("sellerInfo").style.display =
+            "none";
+
+        document.getElementById("stats").style.display =
+            "none";
+
+        document.getElementById("returnRequests").innerHTML = `
+
+            <div class="message">
+                Select a seller to view return requests.
+            </div>
+
+        `;
+
+        document.getElementById("productsContainer").innerHTML = `
+
+            <div class="message">
+                Select a seller to view products.
+            </div>
+
+        `;
+
+        document.getElementById("rentalsContainer").innerHTML = `
+
+            <div class="message">
+                Select a seller to view rentals.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    try {
+
+        document.getElementById("returnRequests").innerHTML = `
+
+            <div class="message">
+                Loading return requests...
+            </div>
+
+        `;
+
+
+        const response =
+            await fetch(
+                `/api/seller-dashboard/${sellerId}`
+            );
+
+
+        if (!response.ok) {
+
+            const errorData =
+                await response.json();
+
+            throw new Error(
+                errorData.detail ||
+                "Failed to load seller dashboard"
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Seller dashboard data:",
+            data
+        );
+
+
+        // =================================================
+        // SELLER INFO
+        // =================================================
+
+        const seller =
+            data.seller;
+
+
+        document.getElementById("sellerName").textContent =
+            seller.seller_name || "-";
+
+
+        document.getElementById("sellerEmail").textContent =
+            seller.email || "-";
+
+
+        document.getElementById("sellerPhone").textContent =
+            seller.phone || "-";
+
+
+        document.getElementById("sellerInfo").style.display =
+            "block";
+
+
+        // =================================================
+        // PRODUCTS
+        // =================================================
+
+        const products =
+            Array.isArray(data.products)
+                ? data.products
+                : [];
+
+
+        document.getElementById("productCount").textContent =
+            products.length;
+
+
+        // =================================================
+        // RENTALS
+        // =================================================
+
+        const rentals =
+            Array.isArray(data.rentals)
+                ? data.rentals
+                : [];
+
+
+        document.getElementById("rentalCount").textContent =
+            rentals.length;
+
+
+        // =================================================
+        // RETURN REQUESTS
+        // =================================================
+
+        const returnRequests =
+            rentals.filter(
+                rental =>
+                    String(
+                        rental.rental_status || ""
+                    ).trim().toLowerCase()
+                    === "return requested"
+            );
+
+
+        document.getElementById("returnCount").textContent =
+            returnRequests.length;
+
+
+        document.getElementById("stats").style.display =
+            "grid";
+
+
+        // =================================================
+        // DISPLAY RETURN REQUESTS
+        // =================================================
+
+        displayReturnRequests(
+            returnRequests
+        );
+
+
+        // =================================================
+        // DISPLAY PRODUCTS
+        // =================================================
+
+        displayProducts(
+            products
+        );
+
+
+        // =================================================
+        // DISPLAY ALL RENTALS
+        // =================================================
+
+        displayRentals(
+            rentals
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+
+
+        document.getElementById("returnRequests").innerHTML = `
+
+            <div class="error">
+
+                Unable to load seller dashboard.
+
+                <br><br>
+
+                ${escapeHtml(error.message)}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// =========================================================
+// DISPLAY RETURN REQUESTS
+// =========================================================
+
+function displayReturnRequests(
+    requests
+) {
+
+
+    const container =
+        document.getElementById("returnRequests");
+
+
+    if (
+        !requests ||
+        requests.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="message">
+
+                No pending return requests.
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    requests.forEach(rental => {
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "return-card";
+
+
+        card.innerHTML = `
+
+            <h3>
+                ${escapeHtml(
+                    rental.product_name ||
+                    "Unknown Product"
+                )}
+            </h3>
+
+
+            <div class="return-details">
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Rental ID
+                    </div>
+
+                    <div class="return-value">
+                        #${rental.rental_id}
+                    </div>
+
+                </div>
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Customer
+                    </div>
+
+                    <div class="return-value">
+                        ${escapeHtml(
+                            rental.customer_name ||
+                            "-"
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Phone
+                    </div>
+
+                    <div class="return-value">
+                        ${escapeHtml(
+                            rental.customer_phone ||
+                            "-"
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Rental Date
+                    </div>
+
+                    <div class="return-value">
+                        ${formatDate(
+                            rental.rental_date
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Duration
+                    </div>
+
+                    <div class="return-value">
+                        ${escapeHtml(
+                            rental.rental_duration ||
+                            "-"
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="return-detail">
+
+                    <div class="return-label">
+                        Rental Amount
+                    </div>
+
+                    <div class="return-value">
+                        ₹${Number(
+                            rental.rental_amount || 0
+                        ).toFixed(2)}
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="confirm-btn"
+                onclick="confirmReturn(${rental.rental_id})"
+            >
+                ✓ Confirm Return
+            </button>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// =========================================================
+// CONFIRM RETURN
+// =========================================================
+
+async function confirmReturn(
+    rentalId
+) {
+
+
+    const confirmed =
+        confirm(
+            "Have you physically received and checked the returned product?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                `/seller/confirm-return/${rentalId}`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "Unable to confirm return"
+            );
+
+        }
+
+
+        alert(
+            "Return confirmed successfully!"
+        );
+
+
+        // Reload dashboard
+        loadDashboard();
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "Confirm return error:",
+            error
+        );
+
+
+        alert(
+            "Unable to confirm return: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+// =========================================================
+// DISPLAY PRODUCTS
+// =========================================================
+
+function displayProducts(
+    products
+) {
+
+
+    const container =
+        document.getElementById(
+            "productsContainer"
+        );
+
+
+    if (
+        !products ||
+        products.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="message">
+                No products assigned to this seller.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    products.forEach(product => {
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "product-card";
+
+
+        card.innerHTML = `
+
+            <h3>
+                ${escapeHtml(
+                    product.product_name
+                )}
+            </h3>
+
+
+            <p>
+                <strong>Category:</strong>
+                ${escapeHtml(
+                    product.category_name || "-"
+                )}
+            </p>
+
+
+            <p>
+                <strong>Brand:</strong>
+                ${escapeHtml(
+                    product.brand_name || "-"
+                )}
+            </p>
+
+
+            <p class="price">
+                1 Week:
+                ₹${Number(
+                    product.price_week || 0
+                ).toFixed(2)}
+            </p>
+
+
+            <p class="price">
+                1 Month:
+                ₹${Number(
+                    product.price_month || 0
+                ).toFixed(2)}
+            </p>
+
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// =========================================================
+// DISPLAY ALL RENTALS
+// =========================================================
+
+function displayRentals(
+    rentals
+) {
+
+
+    const container =
+        document.getElementById(
+            "rentalsContainer"
+        );
+
+
+    if (
+        !rentals ||
+        rentals.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="message">
+                No rentals found for this seller.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML = "";
+
+
+    rentals.forEach(rental => {
+
+
+        const status =
+            String(
+                rental.rental_status || ""
+            ).trim();
+
+
+        let statusClass =
+            "status-active";
+
+
+        if (
+            status.toLowerCase()
+            === "return requested"
+        ) {
+
+            statusClass =
+                "status-requested";
+
+        }
+
+        else if (
+            status.toLowerCase()
+            === "returned"
+        ) {
+
+            statusClass =
+                "status-returned";
+
+        }
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "rental-card";
+
+
+        card.innerHTML = `
+
+            <div class="rental-header">
+
+                <div class="rental-product">
+
+                    ${escapeHtml(
+                        rental.product_name ||
+                        "Unknown Product"
+                    )}
+
+                </div>
+
+
+                <div class="status ${statusClass}">
+
+                    ${escapeHtml(status)}
+
+                </div>
+
+            </div>
+
+
+            <div class="rental-details">
+
+
+                <div>
+
+                    <div class="return-label">
+                        Rental ID
+                    </div>
+
+                    <strong>
+                        #${rental.rental_id}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <div class="return-label">
+                        Customer
+                    </div>
+
+                    <strong>
+                        ${escapeHtml(
+                            rental.customer_name ||
+                            "-"
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <div class="return-label">
+                        Rental Date
+                    </div>
+
+                    <strong>
+                        ${formatDate(
+                            rental.rental_date
+                        )}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <div class="return-label">
+                        Amount
+                    </div>
+
+                    <strong>
+                        ₹${Number(
+                            rental.rental_amount || 0
+                        ).toFixed(2)}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// =========================================================
+// FORMAT DATE
+// =========================================================
+
+function formatDate(
+    dateString
+) {
+
+
+    if (!dateString) {
+        return "-";
+    }
+
+
+    return dateString;
+
+}
+
+
+// =========================================================
+// ESCAPE HTML
+// =========================================================
+
+function escapeHtml(
+    value
+) {
+
+    const div =
+        document.createElement("div");
+
+
+    div.textContent =
+        value ?? "";
+
+
+    return div.innerHTML;
+
+}
+
+
+// =========================================================
+// INITIAL LOAD
+// =========================================================
+
+loadSellers();
+
+</script>
+
+
+</body>
+
+</html>

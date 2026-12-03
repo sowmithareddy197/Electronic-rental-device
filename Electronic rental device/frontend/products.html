@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DeviceRent - Products</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .cart {
+            font-weight: bold;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+            text-align: center;
+            padding: 40px 20px 25px;
+        }
+
+        .page-header h1 {
+            color: #1d3557;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-area {
+            background: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .search-box {
+            width: 600px;
+            max-width: 90%;
+            margin: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 13px 18px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #1d3557;
+        }
+
+        .search-box button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 25px;
+            background: #1d3557;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #14253d;
+        }
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filters {
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 2px 8px #ddd;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover {
+            background: #1d3557;
+            color: white;
+        }
+
+        /* =========================
+           PRODUCTS
+        ========================= */
+
+        .products-container {
+            padding: 20px 7% 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #ddd;
+            padding-bottom: 18px;
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px #ccc;
+        }
+
+        .product-icon {
+            height: 150px;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            color: #1d3557;
+            min-height: 42px;
+        }
+
+        .product-info p {
+            margin: 7px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .category-name {
+            font-size: 14px;
+        }
+
+        .available {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        .starting-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #188038;
+            margin: 10px 0;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .details-btn,
+        .cart-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .details-btn {
+            background: white;
+            color: #1d3557;
+            border: 2px solid #1d3557;
+        }
+
+        .details-btn:hover {
+            background: #1d3557;
+            color: white;
+        }
+
+        .cart-btn {
+            background: #1d3557;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background: #14253d;
+        }
+
+        /* =========================
+           NO PRODUCTS
+        ========================= */
+
+        .no-products {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 18px;
+            grid-column: 1 / -1;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            padding: 30px 15px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: 700px;
+            max-width: 95%;
+            margin: 30px auto;
+            border-radius: 14px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .modal-title {
+            color: #1d3557;
+            margin: 0 35px 5px 0;
+            font-size: 25px;
+        }
+
+        .modal-brand {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           PRICING
+        ========================= */
+
+        .details-section {
+            margin-top: 20px;
+        }
+
+        .details-section h3 {
+            color: #1d3557;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .pricing-box {
+            background: #f5f7fa;
+            border-radius: 10px;
+            padding: 10px 15px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-value {
+            color: #188038;
+            font-weight: bold;
+        }
+
+        /* =========================
+           SPECIFICATIONS
+        ========================= */
+
+        .specifications {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            background: #f5f7fa;
+            padding: 10px;
+            border-radius: 7px;
+            gap: 10px;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        .spec-value {
+            color: #666;
+            text-align: right;
+        }
+
+        .modal-cart-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #1d3557;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .modal-cart-btn:hover {
+            background: #14253d;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .specifications {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+            DeviceRent
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/products.html">
+                Products
+            </a>
+
+            <a href="/my-orders.html">
+                📋 My Orders
+            </a>
+
+            <a href="/cart.html" class="cart">
+                🛒 Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="page-header">
+
+        <h1>
+            Our Products
+        </h1>
+
+        <p>
+            Choose from our electronic devices available for rent
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         SEARCH
+    ========================= -->
+
+    <div class="search-area">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by product, brand or category..."
+                onkeydown="handleProductSearch(event)"
+            >
+
+            <button
+                type="button"
+                onclick="searchProducts()"
+            >
+                🔍 Search
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         FILTERS
+    ========================= -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('All')"
+        >
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('Phones')"
+        >
+            📱 Phones
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('Laptops')"
+        >
+            💻 Laptops
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('Cameras')"
+        >
+            📷 Cameras
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCategory('Projectors')"
+        >
+            📽️ Projectors
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         PRODUCTS
+    ========================= -->
+
+    <div class="products-container">
+
+        <div
+            class="products-grid"
+            id="productsContainer"
+        >
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PRODUCT DETAILS MODAL
+    ========================= -->
+
+    <div
+        id="detailsModal"
+        class="modal"
+    >
+
+        <div class="modal-content">
+
+            <span
+                class="close-btn"
+                onclick="closeDetails()"
+            >
+                &times;
+            </span>
+
+            <h2
+                id="modalProductName"
+                class="modal-title"
+            >
+            </h2>
+
+            <p
+                id="modalBrandCategory"
+                class="modal-brand"
+            >
+            </p>
+
+
+            <!-- RENTAL PRICING -->
+
+            <div class="details-section">
+
+                <h3>
+                    💰 Rental Pricing
+                </h3>
+
+                <div class="pricing-box">
+
+                    <div class="price-row">
+                        <span>1 Week</span>
+                        <span
+                            id="modalWeek"
+                            class="price-value"
+                        >
+                        </span>
+                    </div>
+
+                    <div class="price-row">
+                        <span>1 Month</span>
+                        <span
+                            id="modalMonth"
+                            class="price-value"
+                        >
+                        </span>
+                    </div>
+
+                    <div class="price-row">
+                        <span>3 Months</span>
+                        <span
+                            id="modalThreeMonths"
+                            class="price-value"
+                        >
+                        </span>
+                    </div>
+
+                    <div class="price-row">
+                        <span>6 Months</span>
+                        <span
+                            id="modalSixMonths"
+                            class="price-value"
+                        >
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- KEY FEATURES -->
+
+            <div class="details-section">
+
+                <h3>
+                    ⚙️ Key Features
+                </h3>
+
+                <div class="specifications">
+
+                    <div class="spec-row">
+                        <span class="spec-label">
+                            RAM
+                        </span>
+
+                        <span
+                            id="modalRam"
+                            class="spec-value"
+                        >
+                        </span>
+                    </div>
+
+
+                    <div class="spec-row">
+                        <span class="spec-label">
+                            Storage
+                        </span>
+
+                        <span
+                            id="modalStorage"
+                            class="spec-value"
+                        >
+                        </span>
+                    </div>
+
+
+                    <div class="spec-row">
+                        <span class="spec-label">
+                            Display
+                        </span>
+
+                        <span
+                            id="modalDisplay"
+                            class="spec-value"
+                        >
+                        </span>
+                    </div>
+
+
+                    <div class="spec-row">
+                        <span class="spec-label">
+                            Battery
+                        </span>
+
+                        <span
+                            id="modalBattery"
+                            class="spec-value"
+                        >
+                        </span>
+                    </div>
+
+
+                    <div class="spec-row">
+                        <span class="spec-label">
+                            Processor
+                        </span>
+
+                        <span
+                            id="modalProcessor"
+                            class="spec-value"
+                        >
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="modalCartButton"
+                class="modal-cart-btn"
+            >
+                🛒 Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let allProducts = [];
+
+        let currentProducts = [];
+
+
+        /* =========================
+           LOAD PRODUCTS
+        ========================= */
+
+        async function loadProducts() {
+
+            try {
+
+                const response =
+                    await fetch("/api/products");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load products"
+                    );
+
+                }
+
+
+                const products =
+                    await response.json();
+
+
+                allProducts = products;
+
+                currentProducts = products;
+
+
+                /* HOME SEARCH */
+
+                const urlParams =
+                    new URLSearchParams(
+                        window.location.search
+                    );
+
+
+                const searchText =
+                    urlParams.get("search");
+
+
+                if (searchText) {
+
+                    document.getElementById(
+                        "searchInput"
+                    ).value = searchText;
+
+                    searchProducts();
+
+                } else {
+
+                    displayProducts(
+                        allProducts
+                    );
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                document.getElementById(
+                    "productsContainer"
+                ).innerHTML =
+
+                    `<div class="no-products">
+                        Unable to load products.
+                    </div>`;
+
+            }
+
+        }
+
+
+        /* =========================
+           DISPLAY PRODUCTS
+        ========================= */
+
+        function displayProducts(products) {
+
+            currentProducts = products;
+
+
+            const container =
+                document.getElementById(
+                    "productsContainer"
+                );
+
+
+            container.innerHTML = "";
+
+
+            if (products.length === 0) {
+
+                container.innerHTML =
+
+                    `<div class="no-products">
+                        No products found.
+                    </div>`;
+
+                return;
+
+            }
+
+
+            products.forEach(product => {
+
+                const category =
+                    product.category_name ||
+                    product.category ||
+                    "Electronic Device";
+
+
+                const brand =
+                    product.brand_name ||
+                    product.brand ||
+                    "Brand";
+
+
+                const productName =
+                    product.product_name ||
+                    "Electronic Device";
+
+
+                let icon = "💻";
+
+
+                if (
+                    category
+                        .toLowerCase()
+                        .includes("phone")
+                ) {
+
+                    icon = "📱";
+
+                }
+
+                else if (
+                    category
+                        .toLowerCase()
+                        .includes("laptop")
+                ) {
+
+                    icon = "💻";
+
+                }
+
+                else if (
+                    category
+                        .toLowerCase()
+                        .includes("camera")
+                ) {
+
+                    icon = "📷";
+
+                }
+
+                else if (
+                    category
+                        .toLowerCase()
+                        .includes("projector")
+                ) {
+
+                    icon = "📽️";
+
+                }
+
+
+                const weekPrice =
+                    Number(
+                        product.price_week || 0
+                    );
+
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "product-card";
+
+
+                card.innerHTML = `
+
+                    <div class="product-icon">
+                        ${icon}
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>
+                            ${productName}
+                        </h3>
+
+                        <p>
+                            <strong>Brand:</strong>
+                            ${brand}
+                        </p>
+
+                        <p class="category-name">
+                            <strong>Category:</strong>
+                            ${category}
+                        </p>
+
+                        <span class="available">
+                            ✓ Available for Rent
+                        </span>
+
+                        <div class="starting-price">
+                            From ₹${weekPrice.toFixed(2)} / week
+                        </div>
+
+                        <button
+                            class="details-btn"
+                            onclick="showDetails(${product.product_id})"
+                        >
+                            🔍 View Details
+                        </button>
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToCart(${product.product_id})"
+                        >
+                            🛒 Add to Cart
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        /* =========================
+           VIEW DETAILS
+        ========================= */
+
+        function showDetails(productId) {
+
+            const product =
+                allProducts.find(
+                    p =>
+                        Number(p.product_id) ===
+                        Number(productId)
+                );
+
+
+            if (!product) {
+
+                alert("Product details not found.");
+
+                return;
+
+            }
+
+
+            const brand =
+                product.brand_name ||
+                product.brand ||
+                "Brand";
+
+
+            const category =
+                product.category_name ||
+                product.category ||
+                "Electronic Device";
+
+
+            document.getElementById(
+                "modalProductName"
+            ).textContent =
+                product.product_name;
+
+
+            document.getElementById(
+                "modalBrandCategory"
+            ).textContent =
+                `Brand: ${brand} • Category: ${category}`;
+
+
+            /* PRICES */
+
+            document.getElementById(
+                "modalWeek"
+            ).textContent =
+                formatPrice(product.price_week);
+
+
+            document.getElementById(
+                "modalMonth"
+            ).textContent =
+                formatPrice(product.price_month);
+
+
+            document.getElementById(
+                "modalThreeMonths"
+            ).textContent =
+                formatPrice(product.price_3_months);
+
+
+            document.getElementById(
+                "modalSixMonths"
+            ).textContent =
+                formatPrice(product.price_6_months);
+
+
+            /* SPECIFICATIONS */
+
+            document.getElementById(
+                "modalRam"
+            ).textContent =
+                product.ram || "Not available";
+
+
+            document.getElementById(
+                "modalStorage"
+            ).textContent =
+                product.storage || "Not available";
+
+
+            document.getElementById(
+                "modalDisplay"
+            ).textContent =
+                product.display || "Not available";
+
+
+            document.getElementById(
+                "modalBattery"
+            ).textContent =
+                product.battery || "Not available";
+
+
+            document.getElementById(
+                "modalProcessor"
+            ).textContent =
+                product.processor || "Not available";
+
+
+            /* MODAL ADD TO CART */
+
+            document.getElementById(
+                "modalCartButton"
+            ).onclick = function () {
+
+                addToCart(productId);
+
+            };
+
+
+            document.getElementById(
+                "detailsModal"
+            ).style.display = "block";
+
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+
+
+        /* =========================
+           CLOSE DETAILS
+        ========================= */
+
+        function closeDetails() {
+
+            document.getElementById(
+                "detailsModal"
+            ).style.display = "none";
+
+
+            document.body.style.overflow =
+                "auto";
+
+        }
+
+
+        /* CLOSE WHEN CLICKING OUTSIDE */
+
+        window.onclick = function(event) {
+
+            const modal =
+                document.getElementById(
+                    "detailsModal"
+                );
+
+
+            if (event.target === modal) {
+
+                closeDetails();
+
+            }
+
+        };
+
+
+        /* ESC KEY */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    closeDetails();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           PRICE FORMAT
+        ========================= */
+
+        function formatPrice(price) {
+
+            const value =
+                Number(price || 0);
+
+
+            return "₹" + value.toFixed(2);
+
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        function searchProducts() {
+
+            const searchText =
+                document.getElementById(
+                    "searchInput"
+                )
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            if (searchText === "") {
+
+                displayProducts(
+                    allProducts
+                );
+
+                return;
+
+            }
+
+
+            const filteredProducts =
+                allProducts.filter(
+                    product => {
+
+                        const name =
+                            String(
+                                product.product_name ||
+                                ""
+                            ).toLowerCase();
+
+
+                        const brand =
+                            String(
+                                product.brand_name ||
+                                product.brand ||
+                                ""
+                            ).toLowerCase();
+
+
+                        const category =
+                            String(
+                                product.category_name ||
+                                product.category ||
+                                ""
+                            ).toLowerCase();
+
+
+                        return (
+
+                            name.includes(
+                                searchText
+                            )
+
+                            ||
+
+                            brand.includes(
+                                searchText
+                            )
+
+                            ||
+
+                            category.includes(
+                                searchText
+                            )
+
+                        );
+
+                    }
+                );
+
+
+            displayProducts(
+                filteredProducts
+            );
+
+        }
+
+
+        /* =========================
+           ENTER KEY SEARCH
+        ========================= */
+
+        function handleProductSearch(event) {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                searchProducts();
+
+            }
+
+        }
+
+
+        /* =========================
+           CATEGORY FILTER
+        ========================= */
+
+        function filterCategory(category) {
+
+            document.getElementById(
+                "searchInput"
+            ).value = "";
+
+
+            if (category === "All") {
+
+                displayProducts(
+                    allProducts
+                );
+
+                return;
+
+            }
+
+
+            const filtered =
+                allProducts.filter(
+                    product => {
+
+                        const productCategory =
+                            String(
+                                product.category_name ||
+                                product.category ||
+                                ""
+                            ).toLowerCase();
+
+
+                        return (
+                            productCategory ===
+                            category.toLowerCase()
+                        );
+
+                    }
+                );
+
+
+            displayProducts(
+                filtered
+            );
+
+        }
+
+
+        /* =========================
+           ADD TO CART
+        ========================= */
+
+        function addToCart(productId) {
+
+            const product =
+                allProducts.find(
+                    p =>
+                        Number(p.product_id) ===
+                        Number(productId)
+                );
+
+
+            if (!product) {
+
+                alert(
+                    "Product not found."
+                );
+
+                return;
+
+            }
+
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem(
+                        "cart"
+                    )
+                ) || [];
+
+
+            const existing =
+                cart.find(
+                    item =>
+                        Number(
+                            item.product_id
+                        ) ===
+                        Number(productId)
+                );
+
+
+            if (existing) {
+
+                existing.quantity += 1;
+
+            }
+
+            else {
+
+                cart.push({
+
+                    product_id:
+                        product.product_id,
+
+                    product_name:
+                        product.product_name,
+
+                    brand_name:
+                        product.brand_name ||
+                        product.brand ||
+                        "Brand",
+
+                    category_name:
+                        product.category_name ||
+                        product.category ||
+                        "Electronic Device",
+
+                    price_week:
+                        product.price_week || 0,
+
+                    price_month:
+                        product.price_month || 0,
+
+                    price_3_months:
+                        product.price_3_months || 0,
+
+                    price_6_months:
+                        product.price_6_months || 0,
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+
+            alert(
+                "Product added to cart!"
+            );
+
+        }
+
+
+        /* =========================
+           START
+        ========================= */
+
+        loadProducts();
+
+    </script>
+
+
+</body>
+
+</html>
